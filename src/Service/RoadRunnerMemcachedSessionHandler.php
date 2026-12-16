@@ -11,20 +11,12 @@ use Symfony\Component\HttpFoundation\Session\Storage\Handler\MemcachedSessionHan
  *
  * Overrides:
  *  - close(): Prevents $memcached->quit() which tears down the persistent connection.
- *  - open(): Suppresses the native Cache-Control header (useless in RoadRunner, goes to void).
  *  - write(): Skips the parent's "destroy session on empty data" logic. In RoadRunner,
  *    destroy() calls setcookie() which is a no-op and can cause subtle issues.
  *    Empty sessions are simply not persisted (return true without writing).
  */
 class RoadRunnerMemcachedSessionHandler extends MemcachedSessionHandler
 {
-    public function open(string $savePath, string $sessionName): bool
-    {
-        // Skip parent's header() call — in RoadRunner there's no SAPI output buffer.
-        // The parent sends Cache-Control via header() which goes to void in RR.
-        return true;
-    }
-
     public function close(): bool
     {
         return true;

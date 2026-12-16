@@ -2,6 +2,7 @@
 
 <!-- There is always Unreleased section on the top. Subsections (Added, Changed, Fixed, Removed) should be added as needed. -->
 ## Unreleased
+- Fix `RoadRunnerMemcachedSessionHandler` throwing `Session name cannot be empty` on session destroy (logout) — `open()` no longer skips `parent::open()`, which stores the session name required by `destroy()`
 
 ## 8.0.0 - 2026-11-05
 - Fix `RoadRunnerWorker` losing trusted proxies on kernel boot (re-applied per request), which made Symfony redirects downgrade to `http://`
