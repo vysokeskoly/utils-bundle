@@ -2,6 +2,8 @@
 
 <!-- There is always Unreleased section on the top. Subsections (Added, Changed, Fixed, Removed) should be added as needed. -->
 ## Unreleased
+
+## 8.0.1 - 2026-12-16
 - Fix `RoadRunnerMemcachedSessionHandler` throwing `Session name cannot be empty` on session destroy (logout) — `open()` no longer skips `parent::open()`, which stores the session name required by `destroy()`
 
 ## 8.0.0 - 2026-11-05
